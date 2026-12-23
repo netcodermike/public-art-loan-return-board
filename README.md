@@ -19,3 +19,9 @@ Use yyyy-MM-dd dates, unique loan IDs, and boolean flags for the condition repor
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+
+## Report field `overdue_ids`
+
+IDs of unreturned works past the due date, in loan order.
+
+Supply a single JSON object. A surrounding array is rejected even if it contains just one object.

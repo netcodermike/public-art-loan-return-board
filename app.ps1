@@ -78,6 +78,7 @@ function Invoke-Analysis($data) {
     return [ordered]@{
         as_of = $data['as_of']
         open_loans = $open
+        overdue_ids = @($report | Where-Object { $null -eq $_.returned_on -and $_.days_late -gt 0 } | ForEach-Object { $_.id })
         overdue_loans = $overdue
         missing_report_count = $missingReports
         loans = $report
@@ -85,7 +86,7 @@ function Invoke-Analysis($data) {
 }
 
 try {
-    $payload = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json -AsHashtable
+    $payload = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json -AsHashtable -NoEnumerate
     if ($payload -isnot [System.Collections.IDictionary]) { throw 'Input must be a JSON object' }
     Invoke-Analysis $payload | ConvertTo-Json -Depth 30 -Compress
 } catch {
